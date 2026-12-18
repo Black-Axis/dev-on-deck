@@ -9,7 +9,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797614090-4ae3`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797615056-69dd`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
     - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
@@ -18,7 +18,10 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `Components.dc.html`: "Components page" (the full list; interactive).
     - `MobileHome.dc.html`, `MobileComponent.dc.html`, `MobileMenu.dc.html`: phone views (390px wide), under the Home board.
     - `MobileSearch.dc.html`, `MobileSearchResults.dc.html`: mobile search, added by the other Claude session.
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\`. It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+    - `Changelog.dc.html`: "Changelog page" (interactive), right of the Components page.
+    - `NotFound.dc.html`: "404 page" (interactive), right of the Changelog page.
+    - `MobileChangelog.dc.html`, `MobileNotFound.dc.html`: "Mobile: Changelog" and "Mobile: 404", in the mobile row.
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\project\` and `...\scratchpad\proto3\project\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
@@ -54,7 +57,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Header: sticky on both pages. Navbar: Components, Tokens, For AI agents, Changelog, GitHub. Search shows a `/` key hint (press `/` to search).
 - Button page: the Components sidebar is sticky under the header.
 - "Copy all (.zip)" is a download, so it reads "Download all (.zip)".
-- Footer (same on every page): logo and wordmark, one line, an MIT license pill, link columns (Library; Project with GitHub and Black Axis), and one **centered** bottom line "© 2026 Black Axis · Built in the open, MIT licensed." The user removed "Copy it. Ship it. Make it yours." twice: never bring it back. No GitHub icon, no versions, no `llms.txt` links. The author is **Black Axis**, linked to https://github.com/Black-Axis.
+- Footer (same on every page): logo and wordmark, one line, an MIT license pill, link columns (Library; Project with GitHub and Black Axis), and one **centered** bottom line "© 2026 Black Axis. All rights reserved." (Black Axis is the link; set on every page, desktop and mobile). The user removed "Copy it. Ship it. Make it yours." twice: never bring it back. No GitHub icon, no versions, no `llms.txt` links. The author is **Black Axis**, linked to https://github.com/Black-Axis.
 - Footer effects: a tiny dot grid that reacts to the mouse, and a top gradient line that opens from the center to both sides as the footer scrolls into view.
 - Loaders:
   - Whole page: black screen; the logo draws itself and the blue dot drops into its corner; a center-out progress line; "Loading components…".
@@ -68,6 +71,25 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - List view: a table (name, kind, Status, files, "Use it to").
 - Empty state: "Nothing on deck for '…'" with "Clear filters".
 
+### Changelog page
+
+- Versions are fine here (the user kept them "as is"); the "no versions" rule is for the other pages' copy.
+- Heading "Changelog", one line ("When a Component you copied changes, the entry tells you which files to copy again."), and a "Releases on GitHub" secondary button.
+- Releases on a vertical timeline, newest first, the newest marked "Latest" with a blue node. Each release: version (mono), date, a one-line summary, and a list of changes.
+- Each change: a type pill (Added green, Changed blue, Fixed gray, Breaking red), the Component name as a link, one sentence, and, when copied code changed, "Copy again:" with the file names. This fits Copy-in: Consumers learn which files to re-copy.
+- Left column (sticky): the "Type of change" filter and a list of releases to jump to. The user rejected the first filter (a wrap of pill chips); the approved one is a panel with a header ("Type of change", plus "Reset" when a filter is on) and full-width rows: a tinted icon box (list, plus, arrows, check, exclamation), the label, and a count pill. The chosen row gets a darker background, a 2px blue bar on its left edge and a light count pill.
+- Empty state when a filter has no changes: "No … changes yet" with "Show all changes".
+- Releases, dates and entries are sample content, and the page says so.
+
+### 404 page
+
+- The logo mark with its blue dot drifted out of the gap (a dashed ring marks where it belongs); the dot floats and pulses (stops with reduced motion).
+- "ERROR 404" (mono, blue), "This page is not on deck.", "The link may be old, or the Component has a new name."
+- The wrong address (`/components/buton`, typo underlined) with "Did you mean Button?".
+- A working search field (with the `/` hint on desktop) that lists matching Components.
+- "Browse components" (primary) and "Go home" (secondary); a row of "Often visited" Component links.
+- A faint dot grid behind the content; the usual header and footer.
+
 ### Mobile
 
 - Sticky 56px header: logo, search button, menu button (☰ / ✕).
@@ -76,6 +98,8 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Button page: the breadcrumb opens the menu; Variant, Size and State controls are sideways-scrolling rows inside the preview panel (they fade at the right edge); code tabs scroll; "When to use", "Keyboard", "Component tokens" and "Changelog" fold open and closed; a sticky bottom bar holds "Copy HTML" and "Download .zip".
 - Every tap target is at least 44px tall.
 - Search: the other session built a search overlay (field, Cancel, suggestions, results). Its open questions are in its comment thread.
+- Changelog: the "Type of change" filter becomes one sideways-scrolling row of chips (same icon and count; the chosen chip gets a blue border) that sticks under the header, with "Reset" on the right. The timeline moves closer to the edge; each change stacks pill, text and "Copy again:". No release jump list.
+- 404: centered and stacked; the search field has no `/` hint; "Browse components" and "Go home" are full width; "Often visited" links are 44px tall.
 
 ### Added through the other Claude session (check the live files)
 
@@ -92,7 +116,8 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 ## Not yet designed (likely next)
 
-- A Behavior Component page (Dialog: TS/JS tabs on), a Draft Component page, the mobile Components page, the Tokens page, the "For AI agents" page, the Changelog page and a 404 page.
+- A Behavior Component page (Dialog: TS/JS tabs on), a Draft Component page, the mobile Components page, the Tokens page and the "For AI agents" page (Changelog and 404 are done, desktop and mobile).
+- The `/` search open on desktop (empty, results, nothing found), and light Theme boards for at least Home and the Button page.
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
 - The keyboard focus look and the skip link (both required by #28).
 
