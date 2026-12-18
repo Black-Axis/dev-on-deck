@@ -1,0 +1,3 @@
+# Source is CSS and TypeScript only; other formats are generated or not offered
+
+Component styles are written once in modern CSS (custom properties, native nesting, cascade layers), and behavior once in TypeScript. JavaScript is generated from the TypeScript and is not committed. For SCSS users we generate only token variables and maps plus a small mixins file: plain CSS is already valid SCSS, so component styles need no SCSS copy. Less and Stylus are not supported. We chose this because hand-writing every component in several stylesheet and script languages would mean up to eight copies per component, and those copies would drift apart.

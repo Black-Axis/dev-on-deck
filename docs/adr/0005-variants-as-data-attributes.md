@@ -1,0 +1,3 @@
+# Variants are data attributes, not modifier classes
+
+A component is identified by one prefixed class (`.dod-button`), and its variants by data attributes with a closed set of values (`data-variant="primary"`, `data-size="sm"`). States use native or ARIA attributes (`disabled`, `aria-pressed`, `aria-expanded`). We chose this over BEM modifier classes (`.dod-button--primary`) because each variant becomes one attribute with a list of allowed values. That list can be described in the component metadata and validated, and an AI agent is less likely to invent a variant that doesn't exist. This markup is the public API that consumers copy, so changing the convention later would break every copied component.

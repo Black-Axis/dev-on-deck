@@ -1,0 +1,3 @@
+# Every component has a schema-validated metadata file as its contract
+
+Each component folder contains a `<name>.meta.json` that describes the component in a form machines can read: purpose, when to use it and when not to, variants and their allowed values, states, parts, exposed tokens, accessibility requirements (role, keyboard map, required ARIA), dependencies, files, examples and version. It is validated against a JSON Schema owned by this repo, and CI fails when it is invalid. The gallery, the AI-readable endpoints (`llms.txt` and the static JSON API) and, later, the CLI and MCP server are all generated from this one file. This is what makes dev-on-deck AI-first; without it, every consumer would scrape the docs and the docs would drift.

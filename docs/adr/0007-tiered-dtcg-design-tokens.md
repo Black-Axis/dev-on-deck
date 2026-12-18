@@ -1,0 +1,3 @@
+# Design tokens are tiered and authored in the W3C DTCG format
+
+Tokens come in three tiers: palette (raw values) → semantic (roles such as surface or text) → component (for example the button background). Components read only semantic and component tokens, never palette tokens directly. The source is W3C Design Tokens Community Group (DTCG) JSON, and Style Dictionary generates CSS custom properties and SCSS variables from it. Colors are defined in OKLCH. We chose this because light/dark mode and brand themes then come down to remapping semantic tokens, and DTCG is readable by AI agents and design tools as well as by our build.
