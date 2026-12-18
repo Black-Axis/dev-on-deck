@@ -9,12 +9,15 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Last version I published: `1797612976-e63f`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797614090-4ae3`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
     - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
     - `PageLoader.dc.html`: "Loader: whole page".
     - `ComponentLoader.dc.html`: "Loader: Component".
+    - `Components.dc.html`: "Components page" (the full list; interactive).
+    - `MobileHome.dc.html`, `MobileComponent.dc.html`, `MobileMenu.dc.html`: phone views (390px wide), under the Home board.
+    - `MobileSearch.dc.html`, `MobileSearchResults.dc.html`: mobile search, added by the other Claude session.
   - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\`. It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
@@ -51,12 +54,28 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Header: sticky on both pages. Navbar: Components, Tokens, For AI agents, Changelog, GitHub. Search shows a `/` key hint (press `/` to search).
 - Button page: the Components sidebar is sticky under the header.
 - "Copy all (.zip)" is a download, so it reads "Download all (.zip)".
-- Footer (same on both pages): logo and wordmark, one line, an MIT license pill, link columns (Library; Project with GitHub and Black Axis), and a bottom bar "© 2026 Black Axis · Built in the open, MIT licensed." / "Copy it. Ship it. Make it yours." No GitHub icon, no versions, no `llms.txt` links. The author is **Black Axis**, linked to https://github.com/Black-Axis.
+- Footer (same on every page): logo and wordmark, one line, an MIT license pill, link columns (Library; Project with GitHub and Black Axis), and one **centered** bottom line "© 2026 Black Axis · Built in the open, MIT licensed." The user removed "Copy it. Ship it. Make it yours." twice: never bring it back. No GitHub icon, no versions, no `llms.txt` links. The author is **Black Axis**, linked to https://github.com/Black-Axis.
 - Footer effects: a tiny dot grid that reacts to the mouse, and a top gradient line that opens from the center to both sides as the footer scrolls into view.
 - Loaders:
   - Whole page: black screen; the logo draws itself and the blue dot drops into its corner; a center-out progress line; "Loading components…".
   - Component: skeleton placeholders for the page, and the Button "assembling" in the preview (icon, label and arrow fly in, then it fills).
   - Both respect reduced motion. They are separate boards; they don't play on the pages yet.
+
+### Components page
+
+- Heading "Components" with a count line; a toolbar that sticks under the header: a filter box (name and description), kind chips with live counts (All, Static, Forms, Behavior), a Status switch (All, Stable, Draft), and a Grid/List view switch.
+- Grid view groups cards by kind. Each card: mini preview, name, Status pill, one-line description, file badges (HTML, CSS, plus TS for Behavior). The Button card opens the Button page.
+- List view: a table (name, kind, Status, files, "Use it to").
+- Empty state: "Nothing on deck for '…'" with "Clear filters".
+
+### Mobile
+
+- Sticky 56px header: logo, search button, menu button (☰ / ✕).
+- Menu: large navbar links ending in a right arrow (→), Dark and RTL buttons at the bottom; on Component pages it also holds the full Component list (it replaces the sidebar). No visible scrollbar (touch scrolling).
+- Home: stacked intro with a full-width "Browse components", stacked "Why" cards, kind chips that scroll sideways, 4 cards and "Show all components →", the AI endpoints as full-width rows.
+- Button page: the breadcrumb opens the menu; Variant, Size and State controls are sideways-scrolling rows inside the preview panel (they fade at the right edge); code tabs scroll; "When to use", "Keyboard", "Component tokens" and "Changelog" fold open and closed; a sticky bottom bar holds "Copy HTML" and "Download .zip".
+- Every tap target is at least 44px tall.
+- Search: the other session built a search overlay (field, Cancel, suggestions, results). Its open questions are in its comment thread.
 
 ### Added through the other Claude session (check the live files)
 
@@ -65,13 +84,16 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 ## Open questions for the user
 
 - Should the Component pages show the Component loader for a moment before the preview appears?
+- Mobile Button page vs desktop: the Loading state has no spinner on mobile, and the bottom button says "Download .zip" (desktop: "Download all (.zip)"). Match them?
+- Next page to design: the Dialog page (TS/JS tabs on) or the mobile Components page.
 - The Theme playground draft: use it or drop it?
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- Mobile and narrow views (sidebar becomes a menu), search results and the empty state, a Draft Component page, a Behavior Component page (Dialog: TS/JS tabs enabled), the Components page (target of "Show all components"), the Tokens page, and the "For AI agents" page.
+- A Behavior Component page (Dialog: TS/JS tabs on), a Draft Component page, the mobile Components page, the Tokens page, the "For AI agents" page, the Changelog page and a 404 page.
+- Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
 - The keyboard focus look and the skip link (both required by #28).
 
 ## Working rules from this user
