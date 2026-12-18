@@ -9,39 +9,69 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`. Last version I published: `1797607186-2551`. Always call `get_artifact` or `read_file` first: the user edits the canvas by hand and comments on it.
-  - Files: `project/canvas.json` (index), `project/Main.dc.html` (Home page), `project/Component.dc.html` (Button Component page, interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\`. It may be gone (scratchpad); if so, re-read the files with `read_file` (artifact slug + path) into a new folder before editing.
-  - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Its rules come back from `describe_type`; read `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Last version I published: `1797612976-e63f`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - Boards in `project/canvas.json`:
+    - `Main.dc.html`: Home page.
+    - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
+    - `PageLoader.dc.html`: "Loader: whole page".
+    - `ComponentLoader.dc.html`: "Loader: Component".
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\`. It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+  - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
+  - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
 - **Spec**: GitHub issue #1 (Gallery features: "Gallery" under Implementation Decisions; user stories 1–18 and 48–56).
-- **Gallery design ticket**: #28 "Gallery design: home page, layout and Component page" (acceptance criteria = scope of the design). Related tickets: #9 (copy UX: code tabs, Requires box, Copy all zip), #10 (AI endpoints), #7 (Tokens and Themes).
+- **Gallery design ticket**: #28 "Gallery design: home page, layout and Component page" (acceptance criteria = scope of the design). Related tickets: #9 (copy UX: code tabs, Requires box, download zip), #10 (AI endpoints), #7 (Tokens and Themes).
 - **Vocabulary**: `GLOSSARY.md` in the repo (Consumer, Component, Variant, State, Part, Slot, Status, Draft/Stable, Requirement, Gallery…). Use these terms.
 - **Design-relevant ADRs** in `docs/adr/`: 0005 (Variants as data attributes, shown in the code tabs), 0007 (tiered Tokens, OKLCH), 0008 (logical properties, RTL, container queries), 0009 (per-Component version).
 - **Gallery code (walking skeleton, plain on purpose)**: PR #27 into `dev`, under `apps/gallery/` (Astro). The design is implemented later in #28, not now.
 
 ## Decisions the user made about the design
 
+### Look
+
 - Visual direction: a clean developer-tool style (calm, whitespace, strong type), with Inter / Inter Tight and JetBrains Mono for code.
-- **Dark is the default Theme.** Prototype palette: page `#0d0f13`, cards and header `#15181e`, panels `#12151a` / `#1b1f27`, lines `#2a2f3a`, text `#eef0f3`, secondary text `#c3c8d2` / `#a3a9b5`, accent `#6d8cff` (text on the accent is `#0d0f13`).
-- Logo: must be unique, simple and memorable. The current mark is a lowercase "d" whose round bowl is a switch, with a light knob as the letter's hole. The user hasn't approved it yet.
+- **Dark is the default Theme**, with **Vercel-style colors** for the website:
+  - page `#000000`; header, cards and panels `#0a0a0a`; raised surfaces `#111111`; code blocks `#050505`
+  - lines `#1f1f1f`, stronger lines and button borders `#2e2e2e`
+  - text `#ededed`, secondary text `#a1a1a1`, muted text `#8f8f8f`
+  - accent `#0070f3` (white text on it), accent text and links `#52a8ff`, accent tint `#0a1d36`
+  - Status colors: Stable `#0d2818` / `#62c073`, Draft `#2e1d04` / `#f5a623`, error `#ff6166`
+- **The website's own buttons follow Vercel's flat style** (no gradient, no glow):
+  - Primary ("Browse components", "Show all components", "Download all (.zip)"): background `#ededed`, text `#0a0a0a`, 6px corners, weight 500; hover `#cccccc`.
+  - Secondary (Copy / Copied, Theme and direction toggles, Requires "Copy"): background `#0a0a0a`, border `#2e2e2e`, 6px corners, weight 500; hover background `#1f1f1f`, border `#454545`.
+- **The Components Consumers copy keep their own look.** The Button preview (all Variants, light and dark) keeps its original colors (dark Primary `#6d8cff` with dark text). The user rejected restyling it and rejected a blue glow on buttons.
+- Logo: a light rounded square with its top-right corner open, and a blue dot sitting in the gap (a Component dropping into place). Thread resolved by the user.
+
+### Content and layout
+
 - Home intro: minimal. Headline, one line, one "Browse components" button. **Nothing on the page may repeat.**
-- No release versions in page copy (the heading is just "Components", not "17 components in v1").
-- Navbar: Components, Tokens, For AI agents, Changelog, GitHub. Footer: only "dev-on-deck · MIT license", with no links.
-- Home sections: header, hero (text + a picture of a stacked "deck" of real Components), Components grid with filter chips (All / Static / Forms / Behavior), the "Built for AI agents" section (`llms.txt`, JSON API), footer.
+- No release versions in page copy (the heading is just "Components").
+- Line under "Components": "Accessible and keyboard-ready out of the box."
+- Components grid on Home: two rows only (8 cards). The second row fades out, with a centered "Show all components →" button that goes to the Components page.
+- Header: sticky on both pages. Navbar: Components, Tokens, For AI agents, Changelog, GitHub. Search shows a `/` key hint (press `/` to search).
+- Button page: the Components sidebar is sticky under the header.
+- "Copy all (.zip)" is a download, so it reads "Download all (.zip)".
+- Footer (same on both pages): logo and wordmark, one line, an MIT license pill, link columns (Library; Project with GitHub and Black Axis), and a bottom bar "© 2026 Black Axis · Built in the open, MIT licensed." / "Copy it. Ship it. Make it yours." No GitHub icon, no versions, no `llms.txt` links. The author is **Black Axis**, linked to https://github.com/Black-Axis.
+- Footer effects: a tiny dot grid that reacts to the mouse, and a top gradient line that opens from the center to both sides as the footer scrolls into view.
+- Loaders:
+  - Whole page: black screen; the logo draws itself and the blue dot drops into its corner; a center-out progress line; "Loading components…".
+  - Component: skeleton placeholders for the page, and the Button "assembling" in the preview (icon, label and arrow fly in, then it fills).
+  - Both respect reduced motion. They are separate boards; they don't play on the pages yet.
 
-## Open comment threads (waiting on the user)
+### Added through the other Claude session (check the live files)
 
-1. Logo thread `51b5ab73-e67e-411c-a89e-8569167da386`: is the new "d"-as-a-switch mark OK?
-2. Dark default thread `c09cc4cf-f196-42e9-9799-0b763120cec4`: dark default for the Gallery only (my recommendation) or for the Components too? The Components currently follow the system setting (#7). If "too", update #7 and the spec after confirming with the user.
-3. Versions thread `14d7721a-1093-4480-965a-6347307cd127`: keep each Component's version and Changelog on Component pages (my recommendation, because of ADR-0009), or remove them?
-4. Intro thread `bc0e927f-17ff-4763-b5f7-40b382291881`: the intro was simplified; this thread is waiting for the user to sign off.
+Another Claude session (claude.ai) also answered canvas comments. From its replies it added: a "Why dev-on-deck" section with three cards, page-load animations for the hero boxes, and, as the user chose "1, 4, 2" from its list, "How it works" in three steps, a closing call to action and a live code preview. Read the live `Main.dc.html` to see what is actually there. "How it works" and the closing call to action may clash with the "nothing repeats" rule; raise that with the user.
 
-Resolve a thread only after the user signs off, or after a quick fix the user named exactly.
+## Open questions for the user
+
+- Should the Component pages show the Component loader for a moment before the preview appears?
+- The Theme playground draft: use it or drop it?
+- Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
+- Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- Mobile and narrow views (sidebar becomes a menu), search results and the empty state, a Draft Component page, a Behavior Component page (Dialog: TS/JS tabs enabled), the Tokens page, and the "For AI agents" page.
+- Mobile and narrow views (sidebar becomes a menu), search results and the empty state, a Draft Component page, a Behavior Component page (Dialog: TS/JS tabs enabled), the Components page (target of "Show all components"), the Tokens page, and the "For AI agents" page.
 - The keyboard focus look and the skip link (both required by #28).
 
 ## Working rules from this user
@@ -49,12 +79,13 @@ Resolve a thread only after the user signs off, or after a quick fix the user na
 - Never `git commit` or `git push` without an explicit, separate instruction (saved in memory).
 - Every new GitHub issue gets: milestone, assignee, issue type, the organization's Priority/Effort/Start/Target fields, label, parent and blocked-by links (saved in memory).
 - Write plainly, and explain jargon when asked.
-- Prototype changes come through canvas comments. Answer each one in its thread (`reply_comment`), change the canvas source first, and republish with `publish_files` (mode `patch`, current `base_version`).
+- "Buttons" without more context means the **website's** buttons, not the Components Consumers copy. Ask when unclear.
+- Prototype changes come through canvas comments and through chat. Answer each canvas comment in its thread (`reply_comment`), change the canvas source first, and republish with `publish_files` (mode `patch`, current `base_version`).
+- **Only one Claude session should work on the prototype.** Two sessions answering the same comments raced and overwrote each other. If a publish conflicts, re-read the live files and redo the change on them; never send old content.
 
 ## Suggested skills
 
 - `mattpocock-skills:prototype`: for further design exploration.
 - `mattpocock-skills:grilling`: if the remaining pages need decisions before they're drawn.
 - `mattpocock-skills:domain-modeling`: if a new Gallery term or decision comes up (glossary/ADR).
-- `dataviz`: only if a page gets charts.
 - Load `mcp__claude-artifacts__*` tools via ToolSearch (`read_comments`, `reply_comment`, `resolve_comment`, `read_file`, `list_files`, `publish_files`, `edit_version`, `describe_type`).
