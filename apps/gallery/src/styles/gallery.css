@@ -1,0 +1,29 @@
+/* Gallery chrome only. Component styles come from components/ (see components.ts). */
+body {
+  margin: 0;
+  background-color: var(--dod-color-surface);
+  color: var(--dod-color-text);
+  font-family: var(--dod-font-sans);
+  line-height: 1.5;
+}
+
+.gallery-header,
+.gallery-main {
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--dod-space-md);
+}
+
+.gallery-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dod-space-md);
+  padding: var(--dod-space-md);
+  border: 1px solid color-mix(in oklch, var(--dod-color-text) 20%, transparent);
+  border-radius: var(--dod-radius-md);
+}
+
+.gallery-status {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}

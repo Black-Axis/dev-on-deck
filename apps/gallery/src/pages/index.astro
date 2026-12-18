@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getComponents } from '../lib/components';
+
+const components = getComponents();
+---
+
+<Base title="Components">
+  <h1>Components</h1>
+  <ul>
+    {
+      components.map(({ meta }) => (
+        <li>
+          <a href={`/components/${meta.name}/`}>{meta.title}</a>: {meta.description}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -25,3 +25,12 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 ## Issues
 
 Every issue gets the `v1.0.0` (or current) milestone, the assignee `krypton225`, an issue type (Task, Bug, Feature, Epic), and the organization issue fields Priority, Effort, Start date and Target date.
+
+## Commands
+
+Node 24 and pnpm (version pinned in `package.json`).
+
+- `pnpm install`: install the workspace.
+- `pnpm dev`: build the Tokens and run the Gallery locally.
+- `pnpm check`: everything CI runs (lint, metadata validation, build, type check, Playwright + axe). Run it before opening a pull request.
+- First run only: `pnpm exec playwright install chromium`.

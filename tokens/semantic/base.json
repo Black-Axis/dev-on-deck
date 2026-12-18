@@ -1,0 +1,23 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": { "$value": "{palette.gray.0}", "$description": "Default page and Component background." },
+    "text": { "$value": "{palette.gray.900}", "$description": "Default text." },
+    "accent": { "$value": "{palette.blue.600}", "$description": "Primary emphasis: primary actions, links, focus." },
+    "accent-hover": { "$value": "{palette.blue.700}", "$description": "Accent while hovered or pressed." },
+    "on-accent": { "$value": "{palette.gray.0}", "$description": "Text and icons placed on the accent color." }
+  },
+  "space": {
+    "$type": "dimension",
+    "sm": { "$value": "{palette.space.2}" },
+    "md": { "$value": "{palette.space.4}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": { "$value": "{palette.radius.2}" }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": "{palette.font.system-sans}" }
+  }
+}

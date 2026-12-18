@@ -1,0 +1,11 @@
+{
+  "button": {
+    "bg": { "$type": "color", "$value": "{color.accent}" },
+    "bg-hover": { "$type": "color", "$value": "{color.accent-hover}" },
+    "text": { "$type": "color", "$value": "{color.on-accent}" },
+    "padding-block": { "$type": "dimension", "$value": "{space.sm}" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
+    "radius": { "$type": "dimension", "$value": "{radius.md}" },
+    "font": { "$type": "fontFamily", "$value": "{font.sans}" }
+  }
+}
