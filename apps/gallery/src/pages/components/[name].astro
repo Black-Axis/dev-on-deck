@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { type GalleryComponent, getComponents } from '../../lib/components';
+
+export function getStaticPaths() {
+  return getComponents().map((component) => ({ params: { name: component.meta.name }, props: { component } }));
+}
+
+interface Props {
+  component: GalleryComponent;
+}
+
+const { meta, html, docs } = Astro.props.component;
+const Docs = docs?.Content;
+---
+
+<Base title={meta.title}>
+  <h1>{meta.title}</h1>
+  <p class="gallery-status">Status: {meta.status} · version {meta.version}</p>
+  <p>{meta.description}</p>
+
+  <h2>Preview</h2>
+  <div class="gallery-preview" data-testid="preview" set:html={html} />
+
+  {Docs && (
+    <section aria-labelledby="usage">
+      <h2 id="usage">Usage</h2>
+      <Docs />
+    </section>
+  )}
+
+  <h2>When to use</h2>
+  <ul>{meta.whenToUse.map((line) => <li>{line}</li>)}</ul>
+
+  <h2>When not to use</h2>
+  <ul>{meta.whenNotToUse.map((line) => <li>{line}</li>)}</ul>
+
+  <h2>Keyboard</h2>
+  <dl>
+    {
+      meta.a11y.keyboard.map(({ keys, action }) => (
+        <>
+          <dt><kbd>{keys}</kbd></dt>
+          <dd>{action}</dd>
+        </>
+      ))
+    }
+  </dl>
+</Base>

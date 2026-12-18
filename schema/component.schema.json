@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dev-on-deck/schema/component.schema.json",
+  "title": "dev-on-deck Component metadata",
+  "description": "The contract for one Component (ADR-0006). The Gallery, the AI endpoints and future tools are generated from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "title",
+    "version",
+    "status",
+    "description",
+    "whenToUse",
+    "whenNotToUse",
+    "variants",
+    "states",
+    "parts",
+    "tokens",
+    "a11y",
+    "dependencies",
+    "files",
+    "examples",
+    "related"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": {
+      "description": "Kebab-case identifier; matches the folder name and the `dod-<name>` class.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "version": {
+      "description": "The Component version (semver), separate from the project version (ADR-0009).",
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "status": { "enum": ["draft", "stable", "deprecated"] },
+    "description": { "type": "string", "minLength": 1 },
+    "whenToUse": { "$ref": "#/$defs/nonEmptyStrings" },
+    "whenNotToUse": { "$ref": "#/$defs/nonEmptyStrings" },
+    "variants": {
+      "description": "Variant attribute → closed set of allowed values (ADR-0005).",
+      "type": "object",
+      "propertyNames": { "pattern": "^data-[a-z]+(-[a-z]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["values", "default", "description"],
+        "properties": {
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "default": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "attribute", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "attribute": {
+            "description": "The native or ARIA attribute that expresses the State.",
+            "type": "string"
+          },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "selector", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "selector": { "type": "string" },
+          "description": { "type": "string" },
+          "slot": { "description": "True when the Consumer supplies the content.", "type": "boolean" }
+        }
+      }
+    },
+    "tokens": {
+      "description": "Component tokens this Component exposes.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^--dod-[a-z0-9-]+$" }
+    },
+    "a11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "keyboard", "aria", "notes"],
+      "properties": {
+        "role": { "type": "string" },
+        "keyboard": {
+          "description": "Every key interaction the Component supports. Tests cover each one.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["keys", "action"],
+            "properties": {
+              "keys": { "type": "string" },
+              "action": { "type": "string" }
+            }
+          }
+        },
+        "aria": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dependencies": {
+      "description": "Requirements: everything besides the Component's own files that it needs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["components", "helpers", "icons", "tokens"],
+      "properties": {
+        "components": { "type": "array", "items": { "type": "string" } },
+        "helpers": { "type": "array", "items": { "type": "string" } },
+        "icons": { "type": "array", "items": { "type": "string" } },
+        "tokens": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["html", "css"],
+      "properties": {
+        "html": { "type": "string" },
+        "css": { "type": "string" },
+        "ts": { "type": "string" }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "html"],
+        "properties": {
+          "title": { "type": "string" },
+          "html": { "type": "string" }
+        }
+      }
+    },
+    "related": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "nonEmptyStrings": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

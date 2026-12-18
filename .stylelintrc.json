@@ -1,0 +1,28 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "property-disallowed-list": [
+      [
+        "/^(margin|padding|border|scroll-margin|scroll-padding)-(left|right|top|bottom)(-|$)/",
+        "/^(left|right|top|bottom)$/",
+        "/^(width|height|min-width|min-height|max-width|max-height)$/",
+        "/^border-(top|bottom)-(left|right)-radius$/"
+      ],
+      {
+        "message": "Use logical properties (inline/block, inset-inline, inline-size…) instead of physical ones (ADR-0008)."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(float|clear|text-align|caption-side|resize)$/": ["/^(left|right)$/"]
+      },
+      {
+        "message": "Use logical values (start, end, inline-start, inline-end) instead of left/right (ADR-0008)."
+      }
+    ],
+    "selector-class-pattern": [
+      "^(dod|gallery)-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { "message": "Classes are dod-<component>[__<part>] (or gallery-… for Gallery chrome)." }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "name": "button",
+  "title": "Button",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A native button that starts an action on the current page.",
+  "whenToUse": ["To start an action: submit a form, open a Dialog, save, delete."],
+  "whenNotToUse": ["To go to another page or URL: use a Link instead."],
+  "variants": {
+    "data-variant": {
+      "values": ["primary"],
+      "default": "primary",
+      "description": "Visual emphasis. More Variants arrive when Button becomes Stable."
+    }
+  },
+  "states": [
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "description": "The action is not available. The Button cannot be focused or clicked."
+    }
+  ],
+  "parts": [
+    {
+      "name": "label",
+      "selector": ".dod-button",
+      "description": "The visible text, which is also the accessible name.",
+      "slot": true
+    }
+  ],
+  "tokens": [
+    "--dod-button-bg",
+    "--dod-button-bg-hover",
+    "--dod-button-text",
+    "--dod-button-padding-block",
+    "--dod-button-padding-inline",
+    "--dod-button-radius",
+    "--dod-button-font"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      { "keys": "Enter", "action": "Activates the Button." },
+      { "keys": "Space", "action": "Activates the Button." }
+    ],
+    "aria": [],
+    "notes": [
+      "Use a native <button> element with type=\"button\" unless it submits a form.",
+      "The visible text is the accessible name; an icon-only Button needs aria-label."
+    ]
+  },
+  "dependencies": {
+    "components": [],
+    "helpers": [],
+    "icons": [],
+    "tokens": ["tokens.css"]
+  },
+  "files": {
+    "html": "button.html",
+    "css": "button.css"
+  },
+  "examples": [
+    {
+      "title": "Primary",
+      "html": "<button type=\"button\" class=\"dod-button\" data-variant=\"primary\">Save changes</button>"
+    },
+    {
+      "title": "Disabled",
+      "html": "<button type=\"button\" class=\"dod-button\" disabled>Save changes</button>"
+    }
+  ],
+  "related": ["link"]
+}
