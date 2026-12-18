@@ -1,0 +1,36 @@
+name: New Component request
+description: Propose a Component that dev-on-deck does not have yet
+labels: [needs-triage]
+type: Feature
+assignees: [krypton225]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: "breadcrumb"
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Real use case
+      description: Which real project needs it, and what for? Components are added when a real project needs them.
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: Variants and States
+      description: The Variants and States you expect.
+  - type: input
+    id: pattern
+    attributes:
+      label: Accessibility pattern
+      description: The ARIA Authoring Practices pattern it follows, if any.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Why existing Components are not enough
+    validations:
+      required: true
