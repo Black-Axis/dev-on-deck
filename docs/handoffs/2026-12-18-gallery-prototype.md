@@ -9,7 +9,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797615056-69dd`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797616468-0ed3`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
     - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
@@ -21,7 +21,12 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `Changelog.dc.html`: "Changelog page" (interactive), right of the Components page.
     - `NotFound.dc.html`: "404 page" (interactive), right of the Changelog page.
     - `MobileChangelog.dc.html`, `MobileNotFound.dc.html`: "Mobile: Changelog" and "Mobile: 404", in the mobile row.
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\project\` and `...\scratchpad\proto3\project\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+    - `Dialog.dc.html` ("Component page: Dialog") and `MobileDialog.dc.html` ("Mobile: Dialog page").
+    - `Search.dc.html`: "Search open (press /)", the desktop search panel.
+    - `Agents.dc.html` ("For AI agents page") and `MobileAgents.dc.html` ("Mobile: For AI agents").
+    - `Tokens.dc.html` ("Tokens page") and `MobileTokens.dc.html` ("Mobile: Tokens").
+    - The user moves boards by hand; always place new boards from the live `canvas.json`, never from memory.
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto6\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
@@ -90,6 +95,46 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - "Browse components" (primary) and "Go home" (secondary); a row of "Often visited" Component links.
 - A faint dot grid behind the content; the usual header and footer.
 
+### Component page template (decided)
+
+- Every Component page uses one template filled from that Component's metadata. The Button page (a Component with no script) and the Dialog page (a Component with a script) set the template; the other Components do not get their own boards.
+
+### Dialog page
+
+- Same layout as the Button page; breadcrumb "Components / Behavior"; a "Has a TS file" tag beside the Stable pill.
+- Preview: a mock page card with an opener button; the Dialog starts open over a dimmed backdrop. Variant: Default ("Rename project", with a labelled field and hint) or Alert ("Delete this project?", warning icon, red Delete; a backdrop click does not close it). Size sm / md / lg changes the width. State Open / Closed. Dark/Light and LTR/RTL as on the Button page. The Dialog uses the Consumers' Component colors, not the website's.
+- All four code tabs are on (HTML, CSS, TS, JS), each with a one-line note; the code follows the chosen Variant and Size.
+- Requires lists another Component (`button.css`, pill "Component", with a link to the Button page), plus Tokens and icons.
+- New section "How it behaves": focus stays inside, focus comes back to the opener, the page waits, the Alert asks for a choice.
+- Keyboard: Esc, Tab, Shift+Tab, Enter. Dialog Component tokens and changelog (sample).
+- Mobile: the same content stacked; controls scroll sideways; Cancel and the confirm button share the width; 44px close button and field; "How it behaves" is open, the other sections fold.
+
+### Search (desktop)
+
+- Pressing `/` opens a search panel (640px) over the dimmed, blurred page.
+- Empty: "Recent" Components and "Pages" (Tokens, For AI agents, Changelog, All Components).
+- Typing: matching Components and pages, matched letters highlighted, Status pill, result count. Nothing found: "Nothing on deck for '…'" with common searches.
+- Arrow keys move a highlight (darker row, blue left bar, ↵ hint); Esc clears. Bottom bar: ↑ ↓ Move, ↵ Open, Esc Close, and "Using an AI agent? Point it at /llms.txt".
+- The results list uses the same scrollbar as the page (user request).
+
+### For AI agents page
+
+- Hero: "Hand your AI agent the whole kit.", "See the endpoints" and "Copy the agent prompt"; beside it an animated agent session (reads `/llms.txt`, fetches `dialog.json`, writes the files).
+- "Four endpoints" (from #10): `/llms.txt`, `/llms-full.txt`, `/api/components.json`, `/api/components/<name>.json`. Picking one shows a sample response with "Copy URL" and "Open".
+- "Use it in three steps", plus a prompt to paste into an agent. The site address is not decided, so the prompt shows a `[GALLERY URL]` placeholder.
+- "What each Component tells an agent": the eleven metadata facts from ADR 0006. Notes: built from metadata at build time; an MCP server and a CLI come later.
+- Mobile: stacked; endpoints are a tappable list with the sample under it.
+
+### Tokens page
+
+- Heading, one line, "Download all (.zip)" (CSS, SCSS and DTCG JSON).
+- Three tier cards (Palette → Semantic → Component, from ADR 0007) that also act as the tier filter; Semantic is the default.
+- A sticky bar: text filter, Theme Dark/Light (changes previews and values), "Copy as" CSS/SCSS (changes the names shown and copied).
+- Sections: Color, Spacing, Typography, Radius, Shadow, Motion, Z-index, Focus ring, and Component tokens; a sticky "On this page" list with counts.
+- Each row: a live preview, the name, a description, the OKLCH or other value, what it points to (→ …), and Copy. Motion previews stop under reduced motion.
+- Names follow the repo's `tokens.css` (`--dod-color-accent`, `--dod-space-sm`, `--dod-button-bg`…); the full scales and values are sample content until #7 chooses them.
+- Mobile: stacked tier cards; the sticky bar holds the filter, both switches and sideways section links; 44px copy buttons that turn into a check.
+
 ### Mobile
 
 - Sticky 56px header: logo, search button, menu button (☰ / ✕).
@@ -109,15 +154,15 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 - Should the Component pages show the Component loader for a moment before the preview appears?
 - Mobile Button page vs desktop: the Loading state has no spinner on mobile, and the bottom button says "Download .zip" (desktop: "Download all (.zip)"). Match them?
-- Next page to design: the Dialog page (TS/JS tabs on) or the mobile Components page.
+- Next: the Draft Component page, the light Theme boards, or the mobile Components page.
 - The Theme playground draft: use it or drop it?
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- A Behavior Component page (Dialog: TS/JS tabs on), a Draft Component page, the mobile Components page, the Tokens page and the "For AI agents" page (Changelog and 404 are done, desktop and mobile).
-- The `/` search open on desktop (empty, results, nothing found), and light Theme boards for at least Home and the Button page.
+- A Draft Component page, light Theme boards (at least Home and the Button page), and the mobile Components page.
+- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile).
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
 - The keyboard focus look and the skip link (both required by #28).
 
