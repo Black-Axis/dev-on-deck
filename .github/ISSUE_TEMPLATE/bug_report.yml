@@ -1,0 +1,53 @@
+name: Bug report
+description: A Component does not work as documented
+labels: [needs-triage]
+type: Bug
+assignees: [krypton225]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: "button"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Component version
+      description: The version in the Component metadata you copied.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: "Chrome 140 / Windows 11"
+    validations:
+      required: true
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Happens in
+      options:
+        - label: Light Theme
+        - label: Dark Theme
+        - label: Right-to-left
+        - label: Forced colors (high contrast)
+        - label: Reduced motion
+        - label: Keyboard only
+        - label: Screen reader
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the markup you used.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true

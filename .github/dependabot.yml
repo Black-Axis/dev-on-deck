@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # npm is added once the workspace has a package.json (see the CI ticket).
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
