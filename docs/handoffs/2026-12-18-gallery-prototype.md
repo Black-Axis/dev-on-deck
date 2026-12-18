@@ -9,7 +9,8 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797617132-991a`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797617613-951b`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - The canvas has two **pages**: **Desktop** (id `desktop`, every 1440px board and the title note) and **Mobile** (id `mobile`, every 390px board, in one row starting at y 0). Every board entry in `project/canvas.json` carries `page`; put new boards on the right page.
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
     - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
@@ -26,8 +27,9 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `Agents.dc.html` ("For AI agents page") and `MobileAgents.dc.html` ("Mobile: For AI agents").
     - `Tokens.dc.html` ("Tokens page") and `MobileTokens.dc.html` ("Mobile: Tokens").
     - `MobileComponents.dc.html` ("Mobile: Components"), in the mobile row right of "Mobile: Tokens".
+    - `Draft.dc.html` ("Component page: Switch (Draft)"), right of the Tokens page, and `MobileDraft.dc.html` ("Mobile: Switch page (Draft)"), at the end of the mobile row.
     - The user moves boards by hand; always place new boards from the live `canvas.json`, never from memory.
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto7\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto8\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
@@ -100,6 +102,17 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 
 - Every Component page uses one template filled from that Component's metadata. The Button page (a Component with no script) and the Dialog page (a Component with a script) set the template; the other Components do not get their own boards.
 
+### Draft Component page (Switch)
+
+- Shows how any Draft Component looks; Switch is the example (Behavior, `v0.2.0`, "Has a TS file"). Same template as the Button and Dialog pages.
+- Draft label: amber pill with a pencil icon. In the Components sidebar (and the mobile menu list) every Draft Component has a small amber dot.
+- Draft notice under the title: an amber-edged panel, "Switch is a Draft": you can copy and try it, but its markup, class names and Variants may change before it is Stable; the Changelog will say which files to copy again. Beside it a 7-segment bar ("5 of 7 checks passed", 71%), "See what is left ↓" and "Follow on GitHub ↗".
+- Copy and Download stay enabled for Drafts. One amber line above the code: "Draft code. Check the Changelog before you update a copy you already use." The preview carries a small "Draft preview" tag.
+- New section "Definition of done": the 7 checks from spec #1, numbered. Passed ones get a green tick; missing ones an amber mark, an amber edge and a reason (sample: tests for Enter and the disabled Tab order are missing; the thumb disappears in forced colors). Closing line: when all pass, the Component becomes Stable and the Changelog says so.
+- Preview: a working Switch (Email notifications) with Size sm/md, State Off/On/Disabled, Dark/Light and LTR/RTL (the thumb moves the other way in RTL). Requires: `tokens.css` and `field.css` (another Component).
+- Mobile: stacked notice with two 44px buttons ("What is left ↓", "GitHub ↗"); the Definition of done is a fold that starts open and shows "5/7"; the other sections fold; sticky bottom bar as on the other mobile Component pages.
+- Checks, versions and changelog are sample content.
+
 ### Dialog page
 
 - Same layout as the Button page; breadcrumb "Components / Behavior"; a "Has a TS file" tag beside the Stable pill.
@@ -157,15 +170,15 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 - Should the Component pages show the Component loader for a moment before the preview appears?
 - Mobile Button page vs desktop: the Loading state has no spinner on mobile, and the bottom button says "Download .zip" (desktop: "Download all (.zip)"). Match them?
-- Next (order agreed): the Draft Component page, then the desktop Theme switch with the light Theme boards, then the keyboard focus look and skip link.
+- Next (order agreed): the desktop Theme switch with the light Theme boards, then the keyboard focus look and skip link.
 - The Theme playground draft: use it or drop it?
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- In this order: a Draft Component page; a Theme switch (sun/moon) in the desktop header, since #7 says the Gallery has one and today only the mobile menu does, together with light Theme boards (at least Home and the Button page).
-- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), and the mobile Components page.
+- In this order: a Theme switch (sun/moon) in the desktop header, since #7 says the Gallery has one and today only the mobile menu does, together with light Theme boards (at least Home and the Button page).
+- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), the mobile Components page, and the Draft Component page (desktop and mobile).
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
 - Last: the keyboard focus look and the skip link (both required by #28), shown on one board rather than on every page.
 
