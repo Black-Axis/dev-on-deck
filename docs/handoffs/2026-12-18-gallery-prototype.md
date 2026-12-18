@@ -9,7 +9,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797616468-0ed3`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797617132-991a`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
     - `Component.dc.html`: Button Component page (interactive: Variant, Size, State, Light/Dark and LTR/RTL toggles, plus code tabs).
@@ -25,8 +25,9 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `Search.dc.html`: "Search open (press /)", the desktop search panel.
     - `Agents.dc.html` ("For AI agents page") and `MobileAgents.dc.html` ("Mobile: For AI agents").
     - `Tokens.dc.html` ("Tokens page") and `MobileTokens.dc.html` ("Mobile: Tokens").
+    - `MobileComponents.dc.html` ("Mobile: Components"), in the mobile row right of "Mobile: Tokens".
     - The user moves boards by hand; always place new boards from the live `canvas.json`, never from memory.
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto6\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto7\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
@@ -145,6 +146,8 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Search: the other session built a search overlay (field, Cancel, suggestions, results). Its open questions are in its comment thread.
 - Changelog: the "Type of change" filter becomes one sideways-scrolling row of chips (same icon and count; the chosen chip gets a blue border) that sticks under the header, with "Reset" on the right. The timeline moves closer to the edge; each change stacks pill, text and "Copy again:". No release jump list.
 - 404: centered and stacked; the search field has no `/` hint; "Browse components" and "Go home" are full width; "Often visited" links are 44px tall.
+- Components page: heading and count line; a bar that sticks under the header with a full-width filter box, a three-part Status switch (Any · Stable · Draft, each with its colored dot and a count that follows the chosen kind), and kind chips with counts that scroll sideways. A "Showing X of 16" line with "Reset" when a filter is on. Cards are grouped by kind; each is one row: small preview on the left, then name, Status pill, description and file tags. Button and Dialog open their mobile pages. No Grid/List switch on mobile (the rows already work as a list). Empty state as on desktop.
+- The Status control went through two rejected versions: a button that cycled through the three values (it hid the other options and changed width), then a dropdown with a dot and a down arrow (built by the other session). The user chose the three-part switch.
 
 ### Added through the other Claude session (check the live files)
 
@@ -154,17 +157,17 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 - Should the Component pages show the Component loader for a moment before the preview appears?
 - Mobile Button page vs desktop: the Loading state has no spinner on mobile, and the bottom button says "Download .zip" (desktop: "Download all (.zip)"). Match them?
-- Next: the Draft Component page, the light Theme boards, or the mobile Components page.
+- Next (order agreed): the Draft Component page, then the desktop Theme switch with the light Theme boards, then the keyboard focus look and skip link.
 - The Theme playground draft: use it or drop it?
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- A Draft Component page, light Theme boards (at least Home and the Button page), and the mobile Components page.
-- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile).
+- In this order: a Draft Component page; a Theme switch (sun/moon) in the desktop header, since #7 says the Gallery has one and today only the mobile menu does, together with light Theme boards (at least Home and the Button page).
+- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), and the mobile Components page.
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
-- The keyboard focus look and the skip link (both required by #28).
+- Last: the keyboard focus look and the skip link (both required by #28), shown on one board rather than on every page.
 
 ## Working rules from this user
 
