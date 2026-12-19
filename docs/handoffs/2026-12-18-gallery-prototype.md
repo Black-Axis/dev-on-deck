@@ -9,7 +9,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797617613-951b`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797662446-0ac0`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - The canvas has two **pages**: **Desktop** (id `desktop`, every 1440px board and the title note) and **Mobile** (id `mobile`, every 390px board, in one row starting at y 0). Every board entry in `project/canvas.json` carries `page`; put new boards on the right page.
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
@@ -28,9 +28,10 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `Tokens.dc.html` ("Tokens page") and `MobileTokens.dc.html` ("Mobile: Tokens").
     - `MobileComponents.dc.html` ("Mobile: Components"), in the mobile row right of "Mobile: Tokens".
     - `Draft.dc.html` ("Component page: Switch (Draft)"), right of the Tokens page, and `MobileDraft.dc.html` ("Mobile: Switch page (Draft)"), at the end of the mobile row.
+    - `LightHome.dc.html` ("Home page (light Theme)") and `LightComponent.dc.html` ("Component page: Button (light Theme)"), on the Desktop page directly under the dark Home and Button boards (y 3400).
     - The user moves boards by hand; always place new boards from the live `canvas.json`, never from memory.
-  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto8\`, each with `project\` and `parts\`). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
-  - Unused draft: a "Theme playground" Home section (live card with Dark/Light, accent and LTR/RTL toggles) at `...\scratchpad\proto\theme-playground-Main.dc.html`. The user hasn't chosen it.
+  - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto9\`; `proto9` holds the light boards and the scripts `addswitch.py` and `mklight.py` one level up). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
+  - The "Theme playground" Home section draft was **dropped** by the user (the Home page already has enough sections). Don't bring it back.
   - It was made from the account's **Design** artifact type (type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`). Read `SKILL.md` and `artifact-type/reference/format.md` for the `.dc.html` syntax (`{{holes}}`, `sc-for`, `sc-if`, `DCLogic`).
 - **Repo**: `D:\Libraries\dev-on-deck` (GitHub `Black-Axis/dev-on-deck`, git remote named `repo`).
 - **Spec**: GitHub issue #1 (Gallery features: "Gallery" under Implementation Decisions; user stories 1–18 and 48–56).
@@ -56,6 +57,13 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - **The Components Consumers copy keep their own look.** The Button preview (all Variants, light and dark) keeps its original colors (dark Primary `#6d8cff` with dark text). The user rejected restyling it and rejected a blue glow on buttons.
 - Logo: a light rounded square with its top-right corner open, and a blue dot sitting in the gap (a Component dropping into place). Thread resolved by the user.
 
+### Light Theme and the Theme switch
+
+- Every desktop header has, right of the search box, a 40px square Theme button (sun icon in dark, "Switch to light Theme"; moon icon in light, "Switch to dark Theme") and an "LTR" direction button. The Home page had them first; the rest now match. Mobile keeps its Dark and RTL buttons in the menu.
+- Light website colors (Vercel-style, mirror of dark): page `#ffffff`; header, cards and panels `#fafafa`; raised `#f2f2f2`; code blocks `#f5f5f5`; lines `#eaeaea`, stronger lines `#d4d4d4`; text `#171717`, secondary `#4d4d4d`, muted `#666666`; accent `#0070f3`, accent text and links `#0060df`, accent tint `#e9f2fe`; Stable `#e6f6ea` / `#297a3a`, Draft `#fff4e0` / `#a35200`, error `#da2f35`.
+- Light buttons: Primary flips to background `#171717` with text `#fafafa` (hover `#383838`); Secondary is `#fafafa` with a `#d4d4d4` border.
+- In the light website the Component previews start in the light Component Theme; the preview's own Dark/Light toggle still works.
+
 ### Content and layout
 
 - Home intro: minimal. Headline, one line, one "Browse components" button. **Nothing on the page may repeat.**
@@ -70,7 +78,8 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Loaders:
   - Whole page: black screen; the logo draws itself and the blue dot drops into its corner; a center-out progress line; "Loading components…".
   - Component: skeleton placeholders for the page, and the Button "assembling" in the preview (icon, label and arrow fly in, then it fills).
-  - Both respect reduced motion. They are separate boards; they don't play on the pages yet.
+  - Both respect reduced motion. They are separate boards.
+  - Component pages (decided): when the page opens, the preview area shows shimmering placeholder blocks for about 1.4 seconds, then the real Component fades in. Skipped under reduced motion. Built into the Button page, desktop and mobile; the template carries it to every Component page.
 
 ### Components page
 
@@ -154,7 +163,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Sticky 56px header: logo, search button, menu button (☰ / ✕).
 - Menu: large navbar links ending in a right arrow (→), Dark and RTL buttons at the bottom; on Component pages it also holds the full Component list (it replaces the sidebar). No visible scrollbar (touch scrolling).
 - Home: stacked intro with a full-width "Browse components", stacked "Why" cards, kind chips that scroll sideways, 4 cards and "Show all components →", the AI endpoints as full-width rows.
-- Button page: the breadcrumb opens the menu; Variant, Size and State controls are sideways-scrolling rows inside the preview panel (they fade at the right edge); code tabs scroll; "When to use", "Keyboard", "Component tokens" and "Changelog" fold open and closed; a sticky bottom bar holds "Copy HTML" and "Download .zip".
+- Button page: the breadcrumb opens the menu; Variant, Size and State controls are sideways-scrolling rows inside the preview panel (they fade at the right edge); code tabs scroll; "When to use", "Keyboard", "Component tokens" and "Changelog" fold open and closed; a sticky bottom bar holds "Copy HTML" (sized to its text) and "Download all (.zip)" with the download icon, matching desktop. The Loading state shows the spinner and the other States the check icon, as on desktop.
 - Every tap target is at least 44px tall.
 - Search: the other session built a search overlay (field, Cancel, suggestions, results). Its open questions are in its comment thread.
 - Changelog: the "Type of change" filter becomes one sideways-scrolling row of chips (same icon and count; the chosen chip gets a blue border) that sticks under the header, with "Reset" on the right. The timeline moves closer to the edge; each change stacks pill, text and "Copy again:". No release jump list.
@@ -168,17 +177,13 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 ## Open questions for the user
 
-- Should the Component pages show the Component loader for a moment before the preview appears?
-- Mobile Button page vs desktop: the Loading state has no spinner on mobile, and the bottom button says "Download .zip" (desktop: "Download all (.zip)"). Match them?
-- Next (order agreed): the desktop Theme switch with the light Theme boards, then the keyboard focus look and skip link.
-- The Theme playground draft: use it or drop it?
+- The light boards were made by swapping colors with a script; the user hasn't reviewed them on screen yet. The Home page's sample section may need color fixes.
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
 ## Not yet designed (likely next)
 
-- In this order: a Theme switch (sun/moon) in the desktop header, since #7 says the Gallery has one and today only the mobile menu does, together with light Theme boards (at least Home and the Button page).
-- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), the mobile Components page, and the Draft Component page (desktop and mobile).
+- Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), the mobile Components page, the Draft Component page (desktop and mobile), the desktop Theme switch and the light Theme boards.
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
 - Last: the keyboard focus look and the skip link (both required by #28), shown on one board rather than on every page.
 
