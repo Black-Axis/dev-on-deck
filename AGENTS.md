@@ -27,8 +27,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 The Gallery is deployed on Vercel (project root `apps/gallery`, configured in `apps/gallery/vercel.json`).
 
 - Production, from `main`: https://dev-on-deck-web.vercel.app
-- Staging, from `dev`: https://dev-on-deck-staging.vercel.app (private: Vercel sign-in required)
-- Every pull request gets a private preview deployment; its link appears in the pull request.
+- Every push to `dev` and every pull request gets a private preview deployment (Vercel sign-in required); its link appears in the pull request or on the commit.
 
 ## Issues
 

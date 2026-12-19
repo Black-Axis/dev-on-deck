@@ -6,8 +6,7 @@ The **Gallery** is the website where you browse, preview and copy the Components
 
 ## Gallery
 
-- Production: https://dev-on-deck-web.vercel.app
-- Staging (the `dev` branch, private): https://dev-on-deck-staging.vercel.app
+Production: https://dev-on-deck-web.vercel.app
 
 ## Develop
 
