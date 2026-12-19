@@ -9,7 +9,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 ## Where things are
 
 - **Prototype (Design canvas artifact)**: https://claude.ai/artifact/4gpchcyeu5UC8PkyMvHnbi
-  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797662446-0ac0`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
+  - slug `1ddac461-e5af-4a3d-8084-351951787001`, title "Gallery Prototype". Live version when this was written: `1797662761-f401`. Always call `get_artifact` and `read_file` first: the user edits the canvas by hand, and other Claude sessions also edit it (see "Working rules").
   - The canvas has two **pages**: **Desktop** (id `desktop`, every 1440px board and the title note) and **Mobile** (id `mobile`, every 390px board, in one row starting at y 0). Every board entry in `project/canvas.json` carries `page`; put new boards on the right page.
   - Boards in `project/canvas.json`:
     - `Main.dc.html`: Home page.
@@ -29,6 +29,7 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
     - `MobileComponents.dc.html` ("Mobile: Components"), in the mobile row right of "Mobile: Tokens".
     - `Draft.dc.html` ("Component page: Switch (Draft)"), right of the Tokens page, and `MobileDraft.dc.html` ("Mobile: Switch page (Draft)"), at the end of the mobile row.
     - `LightHome.dc.html` ("Home page (light Theme)") and `LightComponent.dc.html` ("Component page: Button (light Theme)"), on the Desktop page directly under the dark Home and Button boards (y 3400).
+    - `Focus.dc.html` ("Keyboard focus and skip link"), at the right end of the Desktop row (x 16720), interactive.
     - The user moves boards by hand; always place new boards from the live `canvas.json`, never from memory.
   - Local source used for publishing: `C:\Users\LastOS\AppData\Local\Temp\claude\s\559472843377\scratchpad\proto\project\` (later boards: `...\scratchpad\proto2\` to `...\scratchpad\proto9\`; `proto9` holds the light boards and the scripts `addswitch.py` and `mklight.py` one level up). It may be gone or stale; re-read the live files with `read_file` (`paths`) before editing.
   - The "Theme playground" Home section draft was **dropped** by the user (the Home page already has enough sections). Don't bring it back.
@@ -63,6 +64,12 @@ The Gallery is dev-on-deck's website: Consumers browse, preview and copy Compone
 - Light website colors (Vercel-style, mirror of dark): page `#ffffff`; header, cards and panels `#fafafa`; raised `#f2f2f2`; code blocks `#f5f5f5`; lines `#eaeaea`, stronger lines `#d4d4d4`; text `#171717`, secondary `#4d4d4d`, muted `#666666`; accent `#0070f3`, accent text and links `#0060df`, accent tint `#e9f2fe`; Stable `#e6f6ea` / `#297a3a`, Draft `#fff4e0` / `#a35200`, error `#da2f35`.
 - Light buttons: Primary flips to background `#171717` with text `#fafafa` (hover `#383838`); Secondary is `#fafafa` with a `#d4d4d4` border.
 - In the light website the Component previews start in the light Component Theme; the preview's own Dark/Light toggle still works.
+
+### Keyboard focus and skip link (one board for every page)
+
+- Focus look: 2px solid accent ring (`#0070f3`), 2px outside the control, following its corners; same in dark and light (at least 3:1 against the page). Only for keyboard focus (`:focus-visible`); never removed or replaced by a color change. Focused items scroll clear of the sticky header (scroll margin = header height + 16px). Forced colors: the ring uses the system Highlight color. Values come from the Focus ring Tokens.
+- Skip link "Skip to main content": the first Tab stop on every page; hidden above the top edge until focused, then slides in at the top start corner (top right in RTL) with the primary button look; Enter moves focus to the main content. Same on mobile.
+- The board has a try-it demo (Tab / Shift+Tab / Enter buttons step a ring through a mini Button page in keyboard order, with Dark/Light and LTR/RTL), a row of real buttons for the real Tab key, the rules, the skip link in 3 steps, and nine website controls shown focused in both Themes.
 
 ### Content and layout
 
@@ -177,7 +184,7 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 ## Open questions for the user
 
-- The light boards were made by swapping colors with a script; the user hasn't reviewed them on screen yet. The Home page's sample section may need color fixes.
+- The light boards and the focus board haven't been reviewed on screen yet. The light boards were made by swapping colors with a script. The Home page's sample section may need color fixes.
 - Component Theme default: the Components still follow the system setting (#7). Only the website is dark by default.
 - Implementing the Vercel-style website colors means updating #28 (and possibly #7) once the prototype is approved.
 
@@ -185,7 +192,7 @@ Another Claude session (claude.ai) also answered canvas comments. From its repli
 
 - Done: Changelog, 404, Dialog, desktop search, For AI agents and Tokens (desktop and mobile), the mobile Components page, the Draft Component page (desktop and mobile), the desktop Theme switch and the light Theme boards.
 - Not needed (agreed with the user): About, Blog, Pricing, Sign-in or separate Docs pages.
-- Last: the keyboard focus look and the skip link (both required by #28), shown on one board rather than on every page.
+- Done too: the keyboard focus look and the skip link, on one board. Every planned design is now drawn; the prototype waits for the user's review and approval.
 
 ## Working rules from this user
 
