@@ -3,7 +3,7 @@
   "name": "button",
   "title": "Button",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "almost-done",
   "description": "A native button that starts an action on the current page.",
   "whenToUse": ["To start an action: submit a form, open a Dialog, save, delete."],
   "whenNotToUse": ["To go to another page or URL: use a Link instead."],
