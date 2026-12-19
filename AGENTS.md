@@ -22,6 +22,14 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - Neither branch accepts direct pushes, force-pushes or deletion. The rulesets are kept in `.github/rulesets/` and must match what is applied on GitHub.
 - The release flow (Changesets, tag, GitHub release) is described in the release workflow once it exists.
 
+## Environments
+
+The Gallery is deployed on Vercel (project root `apps/gallery`, configured in `apps/gallery/vercel.json`).
+
+- Production, from `main`: https://dev-on-deck-web.vercel.app
+- Staging, from `dev`: https://dev-on-deck-staging.vercel.app (private: Vercel sign-in required)
+- Every pull request gets a private preview deployment; its link appears in the pull request.
+
 ## Issues
 
 Every issue gets the `v1.0.0` (or current) milestone, the assignee `krypton225`, an issue type (Task, Bug, Feature, Epic), and the organization issue fields Priority, Effort, Start date and Target date.
